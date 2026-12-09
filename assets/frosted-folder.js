@@ -155,8 +155,8 @@
     ".ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-tint) 13%,transparent),transparent 72%)}" +
     ".ffl-rig{position:absolute;inset:0;perspective:1900px}" +
     ".ffl-shell{position:absolute;left:0;top:0;perspective:2600px;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
-    ".ffl-back{position:absolute;inset:0;z-index:1;border-radius:3px 11px 11px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 46%,#06222b),#082a35 34%,#061d27 70%,color-mix(in srgb,var(--ffl-tint) 52%,#06222b));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 46%,transparent),0 40px 80px -30px rgba(0,0,0,.8)}" +
-    ".ffl-tab{position:absolute;z-index:1;left:100%;top:52%;width:3.6%;height:25%;margin-left:-1px;border-radius:0 7px 7px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 62%,#06222b),color-mix(in srgb,var(--ffl-tint) 36%,#06222b));box-shadow:inset -1px 0 0 color-mix(in srgb,var(--ffl-tint) 70%,#fff)}" +
+    ".ffl-back{position:absolute;inset:0;z-index:1;border-radius:3px 11px 11px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 46%,var(--ffl-d1)),var(--ffl-d2) 34%,var(--ffl-d3) 70%,color-mix(in srgb,var(--ffl-tint) 52%,var(--ffl-d1)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 46%,transparent),0 40px 80px -30px rgba(0,0,0,.8)}" +
+    ".ffl-tab{position:absolute;z-index:1;left:100%;top:52%;width:3.6%;height:25%;margin-left:-1px;border-radius:0 7px 7px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 62%,var(--ffl-d1)),color-mix(in srgb,var(--ffl-tint) 36%,var(--ffl-d1)));box-shadow:inset -1px 0 0 color-mix(in srgb,var(--ffl-tint) 70%,#fff)}" +
     ".ffl-paper{position:absolute;z-index:1;border-radius:2px;background:linear-gradient(180deg,#e2ebef,#d3dfe5);box-shadow:0 0 0 1px rgba(10,40,50,.12),0 6px 16px -8px rgba(0,0,0,.5)}" +
     ".ffl-ruled:after{content:'';position:absolute;inset:9% 11% 12%;background:repeating-linear-gradient(180deg,transparent 0 3.2%,rgba(30,70,84,.11) 3.2% 3.5%)}" +
     ".ffl-sheet{position:absolute;left:0;top:0;z-index:2}" +
@@ -172,7 +172,7 @@
     ".ffl-open .ffl-sheet:hover .ffl-in{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(10,40,50,.14),0 26px 44px -14px rgba(0,0,0,.7)}" +
     ".ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 11px 11px 2px;" +
     "background:linear-gradient(90deg,color-mix(in srgb,var(--ffl-tint) 30%,transparent),transparent 9%,transparent 93%,color-mix(in srgb,var(--ffl-tint) 26%,transparent))," +
-    "linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 50%,rgba(8,44,56,.5)),rgba(7,42,54,.93) 18%,rgba(4,24,36,.97) 56%,rgba(5,36,48,.93) 80%,color-mix(in srgb,var(--ffl-tint) 60%,rgba(5,34,45,.7)));" +
+    "linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 50%,color-mix(in srgb,var(--ffl-d2) 50%,transparent)),color-mix(in srgb,var(--ffl-d2) 93%,transparent) 18%,color-mix(in srgb,var(--ffl-d3) 97%,transparent) 56%,color-mix(in srgb,var(--ffl-d2) 93%,transparent) 80%,color-mix(in srgb,var(--ffl-tint) 60%,color-mix(in srgb,var(--ffl-d1) 70%,transparent)));" +
     "-webkit-backdrop-filter:blur(7px) saturate(1.15);backdrop-filter:blur(7px) saturate(1.15);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 62%,transparent),inset 0 0 46px color-mix(in srgb,var(--ffl-tint) 20%,transparent)}" +
     ".ffl-cover:before{content:'';position:absolute;inset:0;border-radius:inherit;background-image:" + NOISE + ";opacity:.11;mix-blend-mode:overlay;pointer-events:none}" +
     ".ffl-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(226,252,255,var(--ffl-fl)) 50%,transparent 78%),radial-gradient(60% 46% at var(--ffl-lx) var(--ffl-ly),rgba(214,250,255,.26),rgba(214,250,255,.06) 46%,transparent 70%)}" +
@@ -282,6 +282,8 @@
 
     rootEl.style.setProperty("--ffl-bg", o.background || "#090a08");
     rootEl.style.setProperty("--ffl-tint", o.tint || "#62c8d4");
+    var dk = o.dark || ["#06222b", "#082a35", "#061d27"];
+    rootEl.style.setProperty("--ffl-d1", dk[0]); rootEl.style.setProperty("--ffl-d2", dk[1]); rootEl.style.setProperty("--ffl-d3", dk[2]);
     rootEl.style.setProperty("--ffl-paper", o.paper || "#f3f7f9");
     rootEl.style.setProperty("--ffl-lx", "50%");
     rootEl.style.setProperty("--ffl-ly", "38%");

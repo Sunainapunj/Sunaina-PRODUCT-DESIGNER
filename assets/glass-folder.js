@@ -3,7 +3,7 @@
    Hover/focus leans the glass; click / Enter / Space opens it and fans the files.
    Usage: GlassFolder.mount(el, {label, meta, image, files:[{name,meta,image,href}], tone:'auto'|'light'|'dark'}) */
 (function () {
-  var W = 340, H = 272, HEAD = 54, FRONT_TOP = 74, FRONT_H = H - FRONT_TOP, MAXV = 4;
+  var W = 340, H = 272, HEAD_CLOSED = 14, HEAD_OPEN = 112, FRONT_TOP = 74, FRONT_H = H - FRONT_TOP, MAXV = 4;
   var BACK = "M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z";
   var FRONT = "M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 " + (FRONT_H - 22) +
     "A22 22 0 0 1 318 " + FRONT_H + "L22 " + FRONT_H + "A22 22 0 0 1 0 " + (FRONT_H - 22) + "Z";
@@ -14,7 +14,7 @@
 .gf-root[data-tone=dark]{--gf-ink:#f5f5f7;--gf-ink-soft:rgba(245,245,247,.62)}\
 .gf-root:hover,.gf-root:focus-within{--gf-hinge:-11deg;--gf-lift:-34px;--gf-spread:8px;--gf-fan:1.4deg;--gf-stack:10px}\
 .gf-root[data-open]{--gf-hinge:-24deg;--gf-lift:-96px;--gf-spread:40px;--gf-fan:5deg;--gf-stack:30px}\
-.gf-stage{position:absolute;left:0;top:0;width:340px;height:272px;transform-origin:0 0}\
+.gf-root{transition:height .6s var(--gf-ease)}.gf-stage{transition:transform .6s var(--gf-ease);position:absolute;left:0;top:0;width:340px;height:272px;transform-origin:0 0}\
 .gf-tilt{position:absolute;inset:0;transform:perspective(1400px) rotateX(calc(var(--gf-py)*-3deg)) rotateY(calc(var(--gf-px)*4deg));transition:transform .9s var(--gf-ease)}\
 .gf-shadow{position:absolute;left:18px;right:18px;bottom:-6px;height:60px;border-radius:40px;background:rgba(16,18,24,.34);filter:blur(22px);transform:translateX(calc(var(--gf-px)*-8px));transition:transform .9s var(--gf-ease),opacity .9s var(--gf-ease)}\
 .gf-root[data-tone=dark] .gf-shadow{background:rgba(0,0,0,.62)}\
@@ -43,8 +43,8 @@
 .gf-root[data-tone=dark] .gf-front-rim{opacity:.55}\
 .gf-hit{all:unset;position:absolute;inset:0;z-index:1;cursor:pointer}\
 .gf-hit:focus-visible ~ .gf-label .gf-title{text-decoration:underline;text-underline-offset:4px}\
-.gf-label{position:absolute;z-index:2;left:28px;bottom:32px;display:flex;flex-direction:column;gap:4px;max-width:290px;pointer-events:none;color:var(--gf-ink)}\
-.gf-title{font-size:18px;font-weight:500;line-height:1.15;letter-spacing:-.012em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\
+.gf-label{text-align:left;position:absolute;z-index:2;left:28px;bottom:32px;display:flex;flex-direction:column;gap:4px;max-width:215px;pointer-events:none;color:var(--gf-ink)}\
+.gf-title{font-size:18px;font-weight:500;line-height:1.15;letter-spacing:-.012em;}\
 .gf-meta{font:12px ui-monospace,Menlo,monospace;letter-spacing:.03em;color:var(--gf-ink-soft);white-space:nowrap}\
 .gf-go{position:absolute;right:22px;bottom:22px;z-index:12;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;pointer-events:none;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#3a3a3f,#121214 55%,#050506);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 8px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.75),0 14px 22px -8px rgba(0,0,0,.55)}\
 .gf-root[data-tone=dark] .gf-go{color:#111113;background:radial-gradient(120% 90% at 50% 0%,#fff,#ececee 55%,#d2d2d6)}\
@@ -97,6 +97,7 @@
     new MutationObserver(tone).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     function set(v) {
       open = v; root.toggleAttribute("data-open", v); fl.toggleAttribute("inert", !v);
+      size();
       hit.setAttribute("aria-expanded", v); hit.setAttribute("aria-label", (v ? "Close " : "Open ") + o.label);
     }
     hit.addEventListener("click", function () { set(!open); });
@@ -113,8 +114,9 @@
     var stage = host.querySelector(".gf-stage");
     function size() {
       var w = Math.max(240, Math.min(o.maxWidth || 400, host.clientWidth || W)), k = w / W;
-      root.style.width = w + "px"; root.style.height = (H + HEAD) * k + "px";
-      stage.style.transform = "translateY(" + HEAD * k + "px) scale(" + k + ")";
+      root.style.width = w + "px"; var hd = open ? HEAD_OPEN : HEAD_CLOSED;
+      root.style.height = (H + hd) * k + "px";
+      stage.style.transform = "translateY(" + hd * k + "px) scale(" + k + ")";
     }
     size();
     if (window.ResizeObserver) new ResizeObserver(size).observe(host); else addEventListener("resize", size);
