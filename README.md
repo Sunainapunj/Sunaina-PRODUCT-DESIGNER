@@ -23,10 +23,13 @@ Photos live in `assets/gallery/`. Edit the `tiltedImages` array in `index.html` 
 ## Gallery clip
 `assets/gallery/event-clip.mp4` is linked below the photo band; `photo-8.jpg` is a still from it.
 
-## Folders (home page order)
+## Work section: the frosted folder
+The home page "Work" section is one frosted plastic folder ("Case Studies"). Open it (click the folder, or the "Open the folder" button; Esc closes it) and the six folders slide out as prints, each linking to its page:
 1. Game Design → `case-studies/game-design.html` (QIK Card Game + Twist & Trail)
-2. Antarctic Digital Twin
+2. Dashboard → Antarctic Digital Twin
 3. Health Tech & Food → `case-studies/health-food.html` (Healthy Bites + Culturally Adaptive Map Icons)
-4. Mtoto · AI Companion
-5. Penny Path (FinTech) — placeholder, no link yet. To publish: add `case-studies/penny-path.html` and set its `href` in the `PROJECTS` array in `index.html`.
-6. RA.A.M UX Design System (work in progress)
+4. AI → Mtoto · AI Companion
+5. FinTech → Penny Path — placeholder ("Coming soon", no link). To publish: add `case-studies/penny-path.html` and give its entry an `href` in the `FOLDERS` array in `index.html`.
+6. Design System → R.A.M.ux (work in progress)
+
+`assets/frosted-folder.js` is a plain-JS port of the "Frosted Folder Lookbook" React component, so the site stays static (no React, Tailwind or build step). It supports up to 6 sheets and per-sheet links. Sheet images are `assets/sheet-*.webp|svg` (portrait 3:4).

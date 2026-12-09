@@ -557,6 +557,9 @@ html[data-theme=dark]{--panel:#050508;--strip:#050508}
 .crs-marq.static{background:none;cursor:auto}
 /* photo band reaches both screen edges */
 .tg{width:100vw;margin-left:calc(50% - 50vw)}
+/* Work: the frosted folder stage */
+#folders{display:block;max-width:1280px;margin:0 auto;padding:clamp(12px,3vh,28px) clamp(10px,3vw,24px) 72px}
+#folders .ffl-root{border-radius:clamp(18px,3vw,32px);box-shadow:0 30px 70px -40px rgba(10,12,30,.55)}
 </style>
 </head>
 <body>
@@ -657,6 +660,7 @@ html[data-theme=dark]{--panel:#050508;--strip:#050508}
  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 
+<script src="assets/frosted-folder.js"></script>
 <script>
 /* ===== CONFIGURE YOUR CONTACT DETAILS HERE ===== */
 const contactLinks = {
@@ -667,74 +671,22 @@ const contactLinks = {
   medium: "https://medium.com/@sunainapunj1318"
 };
 const resumePath = "./assets/Sunaina_Resume.pdf"; // your resume (already in place)
-const PROJECTS=[
- {title:"Game Design",accent:"teal",cat:"QIK Card Game · Twist & Trail",status:"COMPLETED",href:"case-studies/game-design.html",
-  desc:"Two game design case studies: an educational science card game and a snail-shell spiral board game.",
-  cover:"case-studies/qik/packaging.webp",pos:"50% 40%",files:[["QIK Card Game","case-studies/qik/logo.webp"],["Twist & Trail","assets/twist-trail-cover.webp"]]},
- {title:"Antarctic Digital Twin",accent:"midnight",cat:"Dashboard · Data Visualization",status:"COMPLETED",href:"case-studies/antarctic-digital-twin.html",
-  desc:"A digital twin dashboard for monitoring research stations: environment, infrastructure, energy and logistics.",
-  cover:"assets/Antarctic-twin.jpeg",pos:"50% 50%",files:[["Overview","assets/Antarctic-ov.jpeg"],["Challenge","assets/Antarctic-chp.jpeg"]]},
- {title:"Health Tech & Food",accent:"indigo",cat:"Healthy Bites · Culturally Adaptive Map Icons",status:"COMPLETED",href:"case-studies/health-food.html",
-  desc:"A personalized healthy-eating app, and research into map icons that make regional food easier to find.",
-  cover:"assets/Healthy-home.webp",pos:"50% 8%",files:[["Healthy Bites","assets/Healthy-splash.webp"],["Map icons","assets/map_icon-lf_0_0.webp"]]},
- {title:"Mtoto · AI Companion",accent:"midnight",cat:"AI · UX Research · Accessible Technology",status:"COMPLETED",href:"case-studies/mtoto-case-study.html",
-  desc:"A floating AI guide that walks first-time smartphone users through everyday tasks one step at a time, in their own language.",
-  cover:"assets/mtoto-cover.webp",pos:"50% 50%",files:[["Guide demo","assets/mtoto-demo.webp"],["Characters","assets/mtoto-characters.webp"]]},
- {title:"Penny Path",accent:"peach",cat:"FinTech · Product Design",status:"COMING SOON",href:"",
-  desc:"A fintech case study, being added to the portfolio soon.",
-  cover:"svg:penny",files:[["Research"],["Flows"],["Screens"]]},
- {title:"RA.A.M UX Design System",accent:"lavender",cat:"Design System · Scalable UI Architecture",status:"WORK IN PROGRESS",href:"project-pages/raam-design-system.html",
-  desc:"A proposed modular design-system architecture: one shared core, with domain-specific systems built on top.",
-  cover:"svg:raam",files:[["Core tokens"],["Components"],["Domains"]]}
-];
-const ART={
- penny:`<svg class="gf-art" viewBox="0 0 364 296" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6c9a0"/><stop offset="1" stop-color="#e58f7a"/></linearGradient></defs><rect width="364" height="296" fill="url(#g3)"/><g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"><path d="M30 214 L96 170 L150 190 L214 120 L270 142 L334 78"/></g><g><circle cx="182" cy="116" r="42" fill="#12353a"/><circle cx="182" cy="116" r="32" fill="none" stroke="#f5c76a" stroke-width="3"/><text x="182" y="130" font-size="40" font-weight="700" text-anchor="middle" fill="#f5c76a" font-family="Georgia,serif">₹</text><circle cx="108" cy="150" r="22" fill="#12353a" opacity=".7"/><circle cx="262" cy="152" r="22" fill="#12353a" opacity=".7"/></g></svg>`,
-
- raam:`<svg class="gf-art" viewBox="0 0 364 296" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--r1,#1b2540)"/><stop offset="1" style="stop-color:var(--r2,#6a3d7c)"/></linearGradient></defs><rect width="364" height="296" fill="url(#g1)"/><g fill="none" stroke="currentColor" stroke-opacity=".5"><path d="M182 120V80M182 120L80 150M182 120L140 150M182 120L224 150M182 120L284 150"/></g><rect x="122" y="50" width="120" height="32" rx="8" fill="currentColor" fill-opacity=".9"/><g fill="currentColor" fill-opacity=".28"><rect x="50" y="150" width="60" height="40" rx="8"/><rect x="118" y="150" width="46" height="40" rx="8"/><rect x="200" y="150" width="46" height="40" rx="8"/><rect x="254" y="150" width="60" height="40" rx="8" stroke="currentColor" stroke-dasharray="4 3" fill-opacity=".08"/></g></svg>`,
- ai:`<svg class="gf-art" viewBox="0 0 364 296" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--p1,#f6c9a0)"/><stop offset="1" style="stop-color:var(--p2,#e58f7a)"/></linearGradient></defs><rect width="364" height="296" fill="url(#g2)"/><rect x="132" y="22" width="100" height="190" rx="16" fill="#1d1d22"/><rect x="138" y="32" width="88" height="170" rx="10" fill="#fff"/><rect x="146" y="44" width="72" height="14" rx="6" fill="#e6e6ea"/><circle cx="182" cy="112" r="20" fill="#ffb347"/><circle cx="175" cy="108" r="3" fill="#222"/><circle cx="189" cy="108" r="3" fill="#222"/><path d="M174 118q8 7 16 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="146" y="150" width="72" height="22" rx="11" fill="#2f6bff"/></svg>`
-};
-const K=()=>0;
-const root=document.getElementById('folders');
-const CHAR=s=>s;
-PROJECTS.forEach((p,i)=>{
-  const card=document.createElement('article');card.className='card';
-  const files=p.files.map((f,v,a)=>{
-    const slot=a.length<2?0:v/(a.length-1)*2-1, depth=a.length-1-v;
-    const st=`--slot:${slot};--depth:${depth};--jx:${((v*37%7)-3).toFixed(1)}px;--jr:${((v*53%9-4)/3).toFixed(1)}deg;z-index:${v+1}`;
-    return f[1]?`<div class="gf-sheet" style="${st}"><img src="${f[1]}" alt="" draggable="false"><span>${f[0]}</span></div>`
-      :`<div class="gf-sheet paper" style="${st}"><span>${f[0]}</span><i style="width:60%"></i><i style="width:75%;top:60px"></i><i style="width:42%;top:74px"></i></div>`;
-  }).join('');
-  const art=p.cover.startsWith('svg:')?ART[p.cover.slice(4)]:`<img class="gf-art" src="${p.cover}" alt="" style="object-position:${p.pos}" draggable="false">`;
-  card.innerHTML=`
-  <div class="gf-root" data-tone="light" data-accent="${p.accent}" data-status="${p.status==='COMPLETED'?'completed':'in-progress'}"${p.href?'':' data-soon'} data-i="${i}">
-   <div class="gf-stage"><div class="gf-tilt"><div class="gf-shadow"></div>
-    <div class="gf-back">${art}</div>
-    <div class="gf-files" aria-hidden="true">${files}</div>
-    <div class="gf-front"><div class="gf-tint"></div><div class="gf-spec"></div>
-     <svg class="gf-rim" viewBox="0 0 340 198" aria-hidden="true"><path d="M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z"/></svg>
-     <a class="gf-hit" ${p.href?`href="${p.href}"`:'role="link" aria-disabled="true" style="cursor:default"'} aria-label="${p.title}. ${p.status==='COMPLETED'?'Completed case study':p.status==='COMING SOON'?'Coming soon':'Work in progress'}. ${p.cat}. ${p.desc}"></a>
-     <div class="gf-label"><span class="gf-tag">${p.status}</span><span class="gf-title">${p.title}</span><span class="gf-cat">${p.cat}</span><span class="gf-desc">${p.desc}</span></div>
-     <div class="gf-arrow" aria-hidden="true">↗</div>
-    </div></div></div></div>`;
-  root.appendChild(card);
-});
-
-/* scale folders to the available width */
+/* ===== Work: one frosted folder; the case-study folders are the sheets inside it ===== */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){
-  const w=innerWidth, fw=w<700?Math.min(300,w*.86):w<1200?300:340;
-  root.querySelectorAll('.card').forEach(c=>{c.style.setProperty('--fw',fw+'px');c.querySelector('.gf-root').style.setProperty('--k',fw/340)});
-}
-size();addEventListener('resize',size);
-
-/* staggered entrance + pointer parallax */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const r=e.target;io.unobserve(r);setTimeout(()=>r.setAttribute('data-in',''),reduce?0:+r.dataset.i*110)}}),{threshold:.2});
-root.querySelectorAll('.gf-root').forEach(r=>{
-  io.observe(r);
-  let raf=0,px=0,py=0;
-  const wr=()=>{raf=0;r.style.setProperty('--gf-px',px.toFixed(3));r.style.setProperty('--gf-py',py.toFixed(3))};
-  r.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||reduce)return;const b=r.getBoundingClientRect();px=(e.clientX-b.left)/b.width*2-1;py=(e.clientY-b.top)/b.height*2-1;raf||(raf=requestAnimationFrame(wr))});
-  r.addEventListener('pointerleave',()=>{px=py=0;raf||(raf=requestAnimationFrame(wr))});
+const FOLDERS=[
+ {image:"assets/sheet-game.webp",alt:"Twist & Trail board game and QIK card game box",code:"01",title:"Game Design",detail:"QIK · Twist & Trail",href:"case-studies/game-design.html"},
+ {image:"assets/sheet-dash.webp",alt:"Antarctic Digital Twin dashboard",code:"02",title:"Dashboard",detail:"Antarctic Digital Twin",href:"case-studies/antarctic-digital-twin.html"},
+ {image:"assets/sheet-health.webp",alt:"Healthy Bites app home screen and a culturally adaptive map icon",code:"03",title:"Health Tech & Food",detail:"Healthy Bites · Map Icons",href:"case-studies/health-food.html"},
+ {image:"assets/sheet-ai.webp",alt:"Mtoto, a floating AI guide for first-time smartphone users",code:"04",title:"AI",detail:"Mtoto · AI Companion",href:"case-studies/mtoto-case-study.html"},
+ {image:"assets/sheet-penny.svg",alt:"Illustration of a coin and a rising line",code:"05",title:"FinTech",detail:"Penny Path · Coming soon"},
+ {image:"assets/sheet-ram.svg",alt:"Diagram of a design system core with three domain systems",code:"06",title:"Design System",detail:"R.A.M.ux · In progress",href:"project-pages/raam-design-system.html"}
+];
+const root=document.getElementById('folders');
+FrostedFolder.mount(root,{
+  title:"Case Studies",subtitle:"Sunaina · Portfolio",line:"UX · Product · AI",footer:"2026",wordmark:"Work",
+  sheets:FOLDERS,openLabel:"Open the folder",closeLabel:"Close the folder",
+  height:"clamp(720px,100svh,960px)",
+  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}}
 });
 
 /* ===== Sound (Web Audio, created only after a user gesture) ===== */
@@ -786,17 +738,6 @@ btn.addEventListener('click',()=>{on=!on;try{localStorage.setItem('sunaina-sound
 // a stored "on" preference still needs one gesture before audio can start
 addEventListener('pointerdown',()=>{if(on)audio()},{once:true});
 addEventListener('keydown',()=>{if(on)audio()},{once:true});
-root.querySelectorAll('.gf-root').forEach(r=>{
-  const a=r.querySelector('.gf-hit');
-  r.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')hoverSound()});
-  a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))hoverSound()});
-  a.addEventListener('click',e=>{
-    if(!on||e.metaKey||e.ctrlKey||e.shiftKey)return;
-    e.preventDefault();clickSound();setTimeout(()=>{location.href=a.href},170);
-  });
-});
-// Space also activates the focused folder link (Enter works natively)
-root.addEventListener('keydown',e=>{if(e.key===' '&&e.target.classList.contains('gf-hit')){e.preventDefault();e.target.click()}});
 
 /* ===== connect menu ===== */
 const conn=document.getElementById('connect'),cbtn=document.getElementById('connectBtn'),toast=document.getElementById('toast');
@@ -846,8 +787,7 @@ rl.addEventListener('click',async e=>{
 
 /* ===== theme ===== */
 const th=document.getElementById('theme'),root_=document.documentElement;
-function applyTones(){const light=document.documentElement.dataset.theme!=='dark';root.querySelectorAll('.gf-root').forEach(r=>{const done=r.dataset.status==='completed';r.dataset.tone=done?'dark':(light?'light':'dark')})}
-function paintTheme(){applyTones();const d=root_.dataset.theme==='dark';th.querySelector('.i-moon').hidden=d;th.querySelector('.i-sun').hidden=!d;th.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');th.dataset.tip=d?'Light mode':'Dark mode'}
+function paintTheme(){const d=root_.dataset.theme==='dark';th.querySelector('.i-moon').hidden=d;th.querySelector('.i-sun').hidden=!d;th.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');th.dataset.tip=d?'Light mode':'Dark mode'}
 paintTheme();
 th.addEventListener('click',()=>{const n=root_.dataset.theme==='dark'?'light':'dark';root_.dataset.theme=n;try{localStorage.setItem('sunaina-theme',n)}catch(e){}paintTheme()});
 
@@ -855,7 +795,7 @@ th.addEventListener('click',()=>{const n=root_.dataset.theme==='dark'?'light':'d
 /* ===== cursor: dot + spring ring, contextual states (native cursor stays visible) ===== */
 if(fine.matches&&!reduce){
   const c=document.getElementById('cur'),d=document.getElementById('curDot');let x=0,y=0,cx=0,cy=0,run=false,cur='';
-  const CT=[['.g-item,.crs-marq','drag','DRAG','--cur-c',1.9],['.dock .ib,#connectBtn','contact','','--cur-a',1.45],['.gf-root','folder','','--cur',1.7],['.tl-item,.eg-n,.eg-li,.eg-y','tl','','--cur-b',1.3],['.dcf-stage','play','','--cur-a',1.5],['a,button,.ib,[role=button]','link','','--cur',1.45]];
+  const CT=[['.g-item,.crs-marq','drag','DRAG','--cur-c',1.9],['.dock .ib,#connectBtn','contact','','--cur-a',1.45],['.ffl-shell','folder','','--cur',1.7],['.tl-item,.eg-n,.eg-li,.eg-y','tl','','--cur-b',1.3],['.dcf-stage','play','','--cur-a',1.5],['a,button,.ib,[role=button]','link','','--cur',1.45]];
   function ctxOf(t){for(const r of CT)if(t.closest&&t.closest(r[0]))return r;return null}
   function setCtx(r){const k=r?r[1]:'';if(k===cur)return;cur=k;
     [c,d].forEach(e=>e.style.setProperty('--cc',r?'var('+r[3]+')':'var(--cur)'));c.style.setProperty('--cs',r?r[4]:1);c.dataset.label=r?r[2]:'';c.dataset.ctx=k}
@@ -1122,7 +1062,7 @@ const ANIMALS=[ /* kind: bird | cat | rabbit · letter: index in SUNAINA · offs
 (function(){
   document.getElementById('theme').addEventListener('click',()=>sfx('theme'));
   document.getElementById('toTop').addEventListener('click',()=>sfx('top'));
-  const HOVER=[['.gf-root,.ib,.dcf-hit,.rn,.eg-n,.eg-y','hover'],['.tl-item,.eg-li,.dcf-cols a,.dcf-cols button','tick'],['.g-item','soft']];
+  const HOVER=[['.ffl-shell,.ib,.dcf-hit,.rn,.eg-n,.eg-y','hover'],['.tl-item,.eg-li,.dcf-cols a,.dcf-cols button','tick'],['.g-item','soft']];
   const kind=t=>{if(!t||!t.closest)return null;for(const [sel,k] of HOVER){const el=t.closest(sel);if(el)return[k,el]}return null};
   document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const m=kind(e.target);if(m&&!(e.relatedTarget&&m[1].contains(e.relatedTarget)))sfx(m[0])});
   document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(':focus-visible')){const m=kind(e.target);if(m)sfx(m[0])}});
