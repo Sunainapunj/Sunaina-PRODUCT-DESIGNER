@@ -22,3 +22,11 @@ Photos live in `assets/gallery/`. Edit the `tiltedImages` array in `index.html` 
 
 ## Gallery clip
 `assets/gallery/event-clip.mp4` is linked below the photo band; `photo-8.jpg` is a still from it.
+
+## Folders (home page order)
+1. Game Design → `case-studies/game-design.html` (QIK Card Game + Twist & Trail)
+2. Antarctic Digital Twin
+3. Health Tech & Food → `case-studies/health-food.html` (Healthy Bites + Culturally Adaptive Map Icons)
+4. Mtoto · AI Companion
+5. Penny Path (FinTech) — placeholder, no link yet. To publish: add `case-studies/penny-path.html` and set its `href` in the `PROJECTS` array in `index.html`.
+6. RA.A.M UX Design System (work in progress)
