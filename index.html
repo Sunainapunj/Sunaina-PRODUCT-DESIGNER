@@ -564,6 +564,13 @@ html[data-theme=dark]{--panel:#050508;--strip:#050508}
 #folders .ffl-root{background:transparent;box-shadow:none}
 html[data-theme=light] #folders .ffl-hint{color:rgba(20,30,40,.7)}
 html:not([data-theme=dark]) #folders .ffl-hint{color:rgba(20,30,40,.7)}
+
+#lens{position:fixed;inset:0;z-index:9000;background:#0e0e10;color:#f3ede4;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+#lens.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+#lens .lens-host{position:absolute;inset:0}
+#lensClose{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,237,228,.5);background:rgba(14,14,16,.55);color:#f3ede4;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+#lensClose:hover{background:rgba(243,237,228,.18);transform:rotate(90deg)}
+#lensClose:focus-visible{outline:2px solid #f3ede4;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -664,7 +671,12 @@ html:not([data-theme=dark]) #folders .ffl-hint{color:rgba(20,30,40,.7)}
  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 
+<div id="lens" role="dialog" aria-modal="true" aria-label="Browse" aria-hidden="true">
+ <div class="lens-host" id="lensHost"></div>
+ <button type="button" id="lensClose" aria-label="Close and return home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 <script src="assets/frosted-folder.js"></script>
+<script src="assets/curved-carousel.js"></script>
 <script>
 /* ===== CONFIGURE YOUR CONTACT DETAILS HERE ===== */
 const contactLinks = {
@@ -683,12 +695,42 @@ const FOLDERS=[
  {image:"assets/sheet-health.webp",alt:"Healthy Bites app home screen and a culturally adaptive map icon",code:"03",title:"Health Tech & Food",detail:"Healthy Bites · Map Icons",href:"case-studies/health-food.html"},
  {image:"assets/sheet-ai.webp",alt:"Mtoto, a floating AI guide for first-time smartphone users",code:"04",title:"AI",detail:"Mtoto · AI Companion",href:"case-studies/mtoto-case-study.html"},
  {image:"assets/sheet-penny.webp",alt:"PennyPath app home screen",code:"05",title:"FinTech",detail:"Penny Path",href:"case-studies/penny-path.html"},
- {image:"assets/sheet-ram.svg",alt:"Diagram of a design system core with three domain systems",code:"06",title:"Design System",detail:"R.A.M.ux · In progress",href:"project-pages/raam-design-system.html"}
+ {image:"assets/sheet-ram.webp",alt:"Diagram of a design system core with three domain systems",code:"06",title:"Design System",detail:"R.A.M.ux · In progress",href:"project-pages/raam-design-system.html"}
 ];
+
+/* ===== Fullscreen curved-lens carousel (opened from any folder sheet) ===== */
+const lensEl=document.getElementById('lens'),lensHost=document.getElementById('lensHost'),lensClose=document.getElementById('lensClose');
+let lensCC=null,lensFrom=null;
+function openLens(slides,i,label,opener){
+  if(lensCC)return;
+  lensFrom=opener||document.activeElement;
+  lensEl.setAttribute('aria-label',label);lensEl.removeAttribute('aria-hidden');
+  lensEl.classList.add('on');document.documentElement.style.overflow='hidden';
+  lensCC=CurvedCarousel.mount(lensHost,{slides,label,startIndex:i,bend:.55,
+    onActivate:s=>{if(s.href)location.href=s.href}});
+  setTimeout(()=>lensClose.focus({preventScroll:true}),50);
+}
+function closeLens(){
+  if(!lensCC)return;
+  lensEl.classList.remove('on');lensEl.setAttribute('aria-hidden','true');
+  document.documentElement.style.overflow='';
+  const cc=lensCC;lensCC=null;setTimeout(()=>cc.destroy(),380);
+  try{lensFrom&&lensFrom.focus({preventScroll:true})}catch(e){}
+}
+lensClose.addEventListener('click',closeLens);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lensCC){e.stopPropagation();closeLens()}},true);
+const CAPS={
+ "Game Design":"Two original games — QIK, a Science revision card game, and Twist & Trail, a board game.",
+ "Dashboard":"A digital-twin dashboard that makes Antarctic data legible at a glance.",
+ "Health Tech & Food":"Healthy Bites, an AI food app, and culturally adaptive map icons for regional restaurants.",
+ "AI":"Mtoto, a floating AI guide that helps first-time smartphone users find their feet.",
+ "FinTech":"Penny Path — making everyday money decisions calm and clear.",
+ "Design System":"R.A.M.ux, my own design system with a shared core and three domain systems."
+};
 let FW,FE;
 FW=FrostedFolder.mount(document.getElementById('folder-work'),{
   title:"Case Studies",subtitle:"Sunaina · Portfolio",line:"UX · Product · AI",footer:"2026",wordmark:"Work",
-  sheets:FOLDERS,openLabel:"Open the folder",closeLabel:"Close the folder",
+  sheets:FOLDERS,onSelect:(sh,i,e)=>openLens(FOLDERS.map(f=>({kicker:"Case study · "+f.code,title:f.title,caption:CAPS[f.title]||f.detail,image:f.image,alt:f.alt,href:f.href})),i,"Case studies",e.target.closest('a')),openLabel:"Open the folder",closeLabel:"Close the folder",
   height:"clamp(520px,74svh,700px)",background:"transparent",
   onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o&&FE&&FE.isOpen())FE.toggle()}
 });
@@ -696,10 +738,15 @@ FE=FrostedFolder.mount(document.getElementById('folder-exp'),{
   title:"Experience",subtitle:"Sunaina · Portfolio",line:"Intern · Founder · Freelance",footer:"2026",wordmark:"Journey",
   tint:"#a78bfa",dark:["#1d1238","#271a4d","#160d2c"],
   sheets:[
-   {image:"assets/exp-muskan.svg",alt:"Muskan Impex, UI/UX design internship",code:"01",title:"Muskan Impex",detail:"UI/UX Design Intern"},
-   {image:"assets/exp-currql.svg",alt:"CURRQL, co-founder",code:"02",title:"CURRQL",detail:"Co-founder"},
-   {image:"assets/exp-freelance.svg",alt:"Freelance UX and UI design",code:"03",title:"Freelance",detail:"UX / UI Designer"}
+   {image:"assets/exp-muskan.webp",alt:"Muskan Impex, UI/UX design internship",code:"01",title:"Muskan Impex",detail:"UI/UX Design Intern"},
+   {image:"assets/exp-currql.webp",alt:"CURRQL, co-founder",code:"02",title:"CURRQL",detail:"Co-founder"},
+   {image:"assets/exp-freelance.webp",alt:"Freelance UX and UI design",code:"03",title:"Freelance",detail:"UX / UI Designer"}
   ],
+  onSelect:(sh,i,e)=>openLens([
+   {kicker:"Experience · 01",title:"Muskan Impex",caption:"UI/UX Design Intern — corporate website design and the internship report.",image:"assets/exp-muskan.webp",alt:"Muskan Impex internship"},
+   {kicker:"Experience · 02",title:"CURRQL",caption:"Co-founder — an education platform bridging academia and industry.",image:"assets/exp-currql.webp",alt:"CURRQL co-founder"},
+   {kicker:"Experience · 03",title:"Freelance",caption:"UX / UI Designer — product and web design for clients across India.",image:"assets/exp-freelance.webp",alt:"Freelance UX and UI design"}
+  ],i,"Experience",e.target.closest('a')),
   openLabel:"Open the folder",closeLabel:"Close the folder",
   height:"clamp(520px,74svh,700px)",background:"transparent",
   onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o&&FW&&FW.isOpen())FW.toggle()}

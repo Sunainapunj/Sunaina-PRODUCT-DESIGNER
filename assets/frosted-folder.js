@@ -217,14 +217,14 @@
     var title = o.title == null ? "File 01" : o.title;
     var wordmark = o.wordmark == null ? "Folio" : o.wordmark;
 
-    var sheetHTML = sheets.map(function (sh) {
+    var sheetHTML = sheets.map(function (sh, si) {
       var inner =
         '<div class="ffl-photo"><img src="' + esc(sh.image) + '" alt="' + esc(sh.alt || sh.title) + '" width="502" height="759" decoding="async" draggable="false" style="max-width:none"></div>' +
         '<div class="ffl-cap"><span class="ffl-name">' + esc(sh.title) + "</span>" +
         (sh.code ? '<span class="ffl-code">' + esc(sh.code) + "</span>" : "<span></span>") +
         (sh.detail ? '<span class="ffl-det">' + esc(sh.detail) + "</span>" : "") + "</div>";
-      var body = sh.href
-        ? '<a class="ffl-in" href="' + esc(sh.href) + '">' + inner + "</a>"
+      var body = (sh.href || o.onSelect)
+        ? '<a class="ffl-in" data-si="' + si + '" href="' + esc(sh.href || "#") + '">' + inner + "</a>"
         : '<div class="ffl-in">' + inner + "</div>";
       return '<div class="ffl-sheet" role="group" aria-label="' + esc((sh.code ? sh.code + ": " : "") + sh.title) + '">' + body + "</div>";
     }).join("");
@@ -396,6 +396,14 @@
       if (o.onOpenChange) o.onOpenChange(to);
       kick();
     }
+
+    if (o.onSelect) rootEl.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a.ffl-in[data-si]");
+      if (!a || !m.open) return;
+      e.preventDefault();
+      var i = +a.getAttribute("data-si");
+      o.onSelect(sheets[i], i, e);
+    });
 
     var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     m.reduced = mq.matches;
