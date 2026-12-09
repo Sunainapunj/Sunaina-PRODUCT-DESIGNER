@@ -558,7 +558,7 @@ html[data-theme=dark]{--panel:#050508;--strip:#050508}
 /* photo band reaches both screen edges */
 .tg{width:100vw;margin-left:calc(50% - 50vw)}
 /* Work: the frosted folder stage */
-#folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,28px);max-width:1400px;margin:0 auto;padding:clamp(12px,3vh,28px) clamp(10px,3vw,24px) 72px}
+#folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,28px);max-width:1080px;margin:0 auto;padding:clamp(12px,3vh,28px) clamp(10px,3vw,24px) 72px}
 @media(max-width:820px){#folders{grid-template-columns:1fr}}
 #folders>div{min-width:0}
 #folders .ffl-root{background:transparent;box-shadow:none}
@@ -688,19 +688,19 @@ const FOLDERS=[
 FrostedFolder.mount(document.getElementById('folder-work'),{
   title:"Case Studies",subtitle:"Sunaina · Portfolio",line:"UX · Product · AI",footer:"2026",wordmark:"Work",
   sheets:FOLDERS,openLabel:"Open the folder",closeLabel:"Close the folder",
-  height:"clamp(680px,92svh,900px)",background:"transparent",
+  height:"clamp(520px,74svh,700px)",background:"transparent",
   onOpenChange:o=>{try{if(o)clickSound()}catch(e){}}
 });
 FrostedFolder.mount(document.getElementById('folder-exp'),{
   title:"Experience",subtitle:"Sunaina · Portfolio",line:"Intern · Founder · Freelance",footer:"2026",wordmark:"Journey",
-  tint:"#4fd08a",dark:["#06281a","#08331f","#061f14"],
+  tint:"#a78bfa",dark:["#1d1238","#271a4d","#160d2c"],
   sheets:[
    {image:"assets/exp-muskan.svg",alt:"Muskan Impex, UI/UX design internship",code:"01",title:"Muskan Impex",detail:"UI/UX Design Intern"},
    {image:"assets/exp-currql.svg",alt:"CURRQL, co-founder",code:"02",title:"CURRQL",detail:"Co-founder"},
    {image:"assets/exp-freelance.svg",alt:"Freelance UX and UI design",code:"03",title:"Freelance",detail:"UX / UI Designer"}
   ],
   openLabel:"Open the folder",closeLabel:"Close the folder",
-  height:"clamp(680px,92svh,900px)",background:"transparent",
+  height:"clamp(520px,74svh,700px)",background:"transparent",
   onOpenChange:o=>{try{if(o)clickSound()}catch(e){}}
 });
 
