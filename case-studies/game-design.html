@@ -1,24 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Design · Sunaina</title><script>try{var t=localStorage.getItem("sunaina-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../assets/wip.css"><style>
 .tag.n{background:#e4e1f7;color:#3b2f86}
-.pcs{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:44px}
-.pc{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.08);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.pc:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
-.pc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#222}
-.pb{padding:20px 22px 24px;display:grid;gap:8px}
-.pt{justify-self:start;padding:3px 10px;border-radius:99px;background:rgba(22,22,24,.08);font:600 10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.1em}
-.pb h3{margin:0;font:600 1.3rem/1.2 inherit}
-.pb p{margin:0;font-size:.95rem}.pb .pcat{font-style:italic}
-.go{margin-top:6px;font-weight:600;font-size:.92rem;color:var(--ink)}
+.gfs{display:grid;gap:40px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:130px;align-items:start}
+.gfc{display:grid;gap:10px;min-width:0}
+.gfh{width:100%;min-width:0}
+.gfc .pcat{font-style:italic;margin:4px 0 0;text-align:center}.gfc p{margin:0 auto;text-align:center;font-size:.95rem}
+.gfc .go{justify-self:center;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink);padding:6px 2px;border-bottom:1.5px solid currentColor}
+.hint{margin-top:36px;text-align:center;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
 html[data-theme=dark] .tag.n{background:#2d2a4d;color:#cfc8ff}
-html[data-theme=dark] .pc{background:#222227;border-color:rgba(255,255,255,.18)}
-html[data-theme=dark] .pt{background:rgba(255,255,255,.12)}
-</style></head><body><div class="wrap">
-<a class="back" href="../index.html">← Back to Portfolio</a>
-<span class="tag n">2 CASE STUDIES</span>
-<h1>Game Design</h1><p class="cat">Educational Card Game · Spiral Board Game</p>
-<p class="lead">Two game design case studies: a science revision card game and a snail-shell spiral race for the family table.</p>
-<div class="pcs">
-<a class="pc" href="qik-interactive-case-study.html"><img src="qik/packaging.webp" alt="" loading="lazy"><div class="pb"><span class="pt">COMPLETED</span><h3>QIK Card Game</h3><p class="pcat">Game Design · Educational Cards</p><p>A science card game with illustrated card sets, a logo, packaging and a game style guide.</p><span class="go">View case study →</span></div></a>
-<a class="pc" href="twist-and-trail.html"><img src="../assets/twist-trail-cover.webp" alt="" loading="lazy"><div class="pb"><span class="pt">COMPLETED</span><h3>Twist &amp; Trail</h3><p class="pcat">Game Design · Board Game</p><p>A snail-shell spiral race for 2–4 players, with a rulebook, board, snail tokens and box design.</p><span class="go">View case study →</span></div></a>
-</div>
-</div></body></html>
+</style></head><body><div class="wrap"><a class="back" href="../index.html">← Back to Portfolio</a><span class="tag n">2 CASE STUDIES</span><h1>Game Design</h1><p class="cat">Educational Card Game · Spiral Board Game</p><p class="lead">Two game design case studies: a science revision card game and a snail-shell spiral race for the family table.</p><div class="gfs"><div class="gfc"><div class="gfh" id="f0"></div><p class="pcat">Game Design · Educational Cards</p><p>A science card game with illustrated card sets, a logo, packaging and a game style guide.</p><a class="go" href="qik-interactive-case-study.html">View case study →</a></div><div class="gfc"><div class="gfh" id="f1"></div><p class="pcat">Game Design · Board Game</p><p>A snail-shell spiral race for 2–4 players, with a rulebook, board, snail tokens and box design.</p><a class="go" href="twist-and-trail.html">View case study →</a></div></div><p class="hint">Click a folder to open it</p></div><script src="../assets/glass-folder.js"></script><script>var F=[{"label": "QIK Card Game", "meta": "Completed", "image": "qik/packaging.webp", "files": [{"name": "Photosynthesis card", "meta": "Card set", "image": "qik/photosynthesis.webp", "href": "qik-interactive-case-study.html"}, {"name": "Logo", "meta": "Brand", "image": "qik/logo.webp", "href": "qik-interactive-case-study.html"}, {"name": "Game style guide", "meta": "Guide", "image": "qik/current.webp", "href": "qik-interactive-case-study.html"}, {"name": "Packaging", "meta": "Box design", "image": "qik/packaging.webp", "href": "qik-interactive-case-study.html"}]}, {"label": "Twist & Trail", "meta": "Completed", "image": "../assets/twist-trail-cover.webp", "files": [{"name": "Board & rulebook", "meta": "Board game", "image": "../assets/twist-trail-cover.webp", "href": "twist-and-trail.html"}]}];F.forEach(function(f,i){GlassFolder.mount(document.getElementById("f"+i),f)})</script></body></html>

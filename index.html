@@ -559,7 +559,9 @@ html[data-theme=dark]{--panel:#050508;--strip:#050508}
 .tg{width:100vw;margin-left:calc(50% - 50vw)}
 /* Work: the frosted folder stage */
 #folders{display:block;max-width:1280px;margin:0 auto;padding:clamp(12px,3vh,28px) clamp(10px,3vw,24px) 72px}
-#folders .ffl-root{border-radius:clamp(18px,3vw,32px);box-shadow:0 30px 70px -40px rgba(10,12,30,.55)}
+#folders .ffl-root{background:transparent;box-shadow:none}
+html[data-theme=light] #folders .ffl-hint{color:rgba(20,30,40,.7)}
+html:not([data-theme=dark]) #folders .ffl-hint{color:rgba(20,30,40,.7)}
 </style>
 </head>
 <body>
@@ -678,14 +680,14 @@ const FOLDERS=[
  {image:"assets/sheet-dash.webp",alt:"Antarctic Digital Twin dashboard",code:"02",title:"Dashboard",detail:"Antarctic Digital Twin",href:"case-studies/antarctic-digital-twin.html"},
  {image:"assets/sheet-health.webp",alt:"Healthy Bites app home screen and a culturally adaptive map icon",code:"03",title:"Health Tech & Food",detail:"Healthy Bites · Map Icons",href:"case-studies/health-food.html"},
  {image:"assets/sheet-ai.webp",alt:"Mtoto, a floating AI guide for first-time smartphone users",code:"04",title:"AI",detail:"Mtoto · AI Companion",href:"case-studies/mtoto-case-study.html"},
- {image:"assets/sheet-penny.svg",alt:"Illustration of a coin and a rising line",code:"05",title:"FinTech",detail:"Penny Path · Coming soon"},
+ {image:"assets/sheet-penny.svg",alt:"Illustration of a coin and a rising line",code:"05",title:"FinTech",detail:"Penny Path",href:"case-studies/fintech.html"},
  {image:"assets/sheet-ram.svg",alt:"Diagram of a design system core with three domain systems",code:"06",title:"Design System",detail:"R.A.M.ux · In progress",href:"project-pages/raam-design-system.html"}
 ];
 const root=document.getElementById('folders');
 FrostedFolder.mount(root,{
   title:"Case Studies",subtitle:"Sunaina · Portfolio",line:"UX · Product · AI",footer:"2026",wordmark:"Work",
   sheets:FOLDERS,openLabel:"Open the folder",closeLabel:"Close the folder",
-  height:"clamp(720px,100svh,960px)",
+  height:"clamp(720px,100svh,960px)",background:"transparent",
   onOpenChange:o=>{try{if(o)clickSound()}catch(e){}}
 });
 
