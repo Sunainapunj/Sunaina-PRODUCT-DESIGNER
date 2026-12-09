@@ -685,13 +685,14 @@ const FOLDERS=[
  {image:"assets/sheet-penny.webp",alt:"PennyPath app home screen",code:"05",title:"FinTech",detail:"Penny Path",href:"case-studies/penny-path.html"},
  {image:"assets/sheet-ram.svg",alt:"Diagram of a design system core with three domain systems",code:"06",title:"Design System",detail:"R.A.M.ux · In progress",href:"project-pages/raam-design-system.html"}
 ];
-FrostedFolder.mount(document.getElementById('folder-work'),{
+let FW,FE;
+FW=FrostedFolder.mount(document.getElementById('folder-work'),{
   title:"Case Studies",subtitle:"Sunaina · Portfolio",line:"UX · Product · AI",footer:"2026",wordmark:"Work",
   sheets:FOLDERS,openLabel:"Open the folder",closeLabel:"Close the folder",
   height:"clamp(520px,74svh,700px)",background:"transparent",
-  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}}
+  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o&&FE&&FE.isOpen())FE.toggle()}
 });
-FrostedFolder.mount(document.getElementById('folder-exp'),{
+FE=FrostedFolder.mount(document.getElementById('folder-exp'),{
   title:"Experience",subtitle:"Sunaina · Portfolio",line:"Intern · Founder · Freelance",footer:"2026",wordmark:"Journey",
   tint:"#a78bfa",dark:["#1d1238","#271a4d","#160d2c"],
   sheets:[
@@ -701,7 +702,7 @@ FrostedFolder.mount(document.getElementById('folder-exp'),{
   ],
   openLabel:"Open the folder",closeLabel:"Close the folder",
   height:"clamp(520px,74svh,700px)",background:"transparent",
-  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}}
+  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o&&FW&&FW.isOpen())FW.toggle()}
 });
 
 /* ===== Sound (Web Audio, created only after a user gesture) ===== */
