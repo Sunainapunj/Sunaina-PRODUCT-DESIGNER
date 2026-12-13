@@ -676,7 +676,7 @@ html:not([data-theme=dark]) #folders .ffl-hint{color:rgba(20,30,40,.7)}
  <button type="button" id="lensClose" aria-label="Close and return home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <script src="assets/frosted-folder.js"></script>
-<script src="assets/curved-carousel.js"></script>
+<script src="assets/gradient-carousel.js"></script>
 <script>
 /* ===== CONFIGURE YOUR CONTACT DETAILS HERE ===== */
 const contactLinks = {
@@ -706,7 +706,7 @@ function openLens(slides,i,label,opener){
   lensFrom=opener||document.activeElement;
   lensEl.setAttribute('aria-label',label);lensEl.removeAttribute('aria-hidden');
   lensEl.classList.add('on');document.documentElement.style.overflow='hidden';
-  lensCC=CurvedCarousel.mount(lensHost,{slides,label,startIndex:i,bend:.55,
+  lensCC=GradientCarousel.mount(lensHost,{slides,label,startIndex:i,
     onActivate:s=>{if(s.href)location.href=s.href}});
   setTimeout(()=>lensClose.focus({preventScroll:true}),50);
 }
@@ -727,12 +727,18 @@ const CAPS={
  "FinTech":"Penny Path — making everyday money decisions calm and clear.",
  "Design System":"R.A.M.ux, my own design system with a shared core and three domain systems."
 };
+const workSlides=()=>FOLDERS.map(f=>({kicker:"Case study · "+f.code,title:f.title,caption:CAPS[f.title]||f.detail,image:f.image,alt:f.alt,href:f.href}));
+const expSlides=()=>[
+   {kicker:"Experience · 01",title:"Muskan Impex",caption:"UI/UX Design Intern — corporate website design and the internship report.",image:"assets/exp-muskan.webp",alt:"Muskan Impex internship"},
+   {kicker:"Experience · 02",title:"CURRQL",caption:"Co-founder — an education platform bridging academia and industry.",image:"assets/exp-currql.webp",alt:"CURRQL co-founder"},
+   {kicker:"Experience · 03",title:"Freelance",caption:"UX / UI Designer — product and web design for clients across India.",image:"assets/exp-freelance.webp",alt:"Freelance UX and UI design"}
+  ];
 let FW,FE;
 FW=FrostedFolder.mount(document.getElementById('folder-work'),{
   title:"Case Studies",subtitle:"Sunaina · Portfolio",line:"UX · Product · AI",footer:"2026",wordmark:"Work",
-  sheets:FOLDERS,onSelect:(sh,i,e)=>openLens(FOLDERS.map(f=>({kicker:"Case study · "+f.code,title:f.title,caption:CAPS[f.title]||f.detail,image:f.image,alt:f.alt,href:f.href})),i,"Case studies",e.target.closest('a')),openLabel:"Open the folder",closeLabel:"Close the folder",
+  sheets:FOLDERS,onSelect:(sh,i,e)=>openLens(workSlides(),i,"Case studies",e.target.closest('a')),openLabel:"Open the folder",closeLabel:"Close the folder",
   height:"clamp(520px,74svh,700px)",background:"transparent",
-  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o&&FE&&FE.isOpen())FE.toggle()}
+  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o){if(FE&&FE.isOpen())FE.toggle();openLens(workSlides(),0,"Case studies");setTimeout(()=>FW.toggle(false),0)}}
 });
 FE=FrostedFolder.mount(document.getElementById('folder-exp'),{
   title:"Experience",subtitle:"Sunaina · Portfolio",line:"Intern · Founder · Freelance",footer:"2026",wordmark:"Journey",
@@ -742,14 +748,10 @@ FE=FrostedFolder.mount(document.getElementById('folder-exp'),{
    {image:"assets/exp-currql.webp",alt:"CURRQL, co-founder",code:"02",title:"CURRQL",detail:"Co-founder"},
    {image:"assets/exp-freelance.webp",alt:"Freelance UX and UI design",code:"03",title:"Freelance",detail:"UX / UI Designer"}
   ],
-  onSelect:(sh,i,e)=>openLens([
-   {kicker:"Experience · 01",title:"Muskan Impex",caption:"UI/UX Design Intern — corporate website design and the internship report.",image:"assets/exp-muskan.webp",alt:"Muskan Impex internship"},
-   {kicker:"Experience · 02",title:"CURRQL",caption:"Co-founder — an education platform bridging academia and industry.",image:"assets/exp-currql.webp",alt:"CURRQL co-founder"},
-   {kicker:"Experience · 03",title:"Freelance",caption:"UX / UI Designer — product and web design for clients across India.",image:"assets/exp-freelance.webp",alt:"Freelance UX and UI design"}
-  ],i,"Experience",e.target.closest('a')),
+  onSelect:(sh,i,e)=>openLens(expSlides(),i,"Experience",e.target.closest('a')),
   openLabel:"Open the folder",closeLabel:"Close the folder",
   height:"clamp(520px,74svh,700px)",background:"transparent",
-  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o&&FW&&FW.isOpen())FW.toggle()}
+  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o){if(FW&&FW.isOpen())FW.toggle();openLens(expSlides(),0,"Experience");setTimeout(()=>FE.toggle(false),0)}}
 });
 
 /* ===== Sound (Web Audio, created only after a user gesture) ===== */
