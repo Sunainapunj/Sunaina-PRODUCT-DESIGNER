@@ -690,7 +690,7 @@ const resumePath = "./assets/Sunaina_Resume.pdf"; // your resume (already in pla
 /* ===== Work: one frosted folder; the case-study folders are the sheets inside it ===== */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FOLDERS=[
- {image:"assets/sheet-game.webp",alt:"Twist & Trail board game and QIK card game box",code:"01",title:"Game Design",detail:"QIK · Twist & Trail",href:"case-studies/game-design.html"},
+ {image:"assets/sheet-game.webp?v=2",alt:"Twist & Trail board game and QIK card game box",code:"01",title:"Game Design",detail:"QIK · Twist & Trail",href:"case-studies/game-design.html"},
  {image:"assets/sheet-dash.webp",alt:"Antarctic Digital Twin dashboard",code:"02",title:"Dashboard",detail:"Antarctic Digital Twin",href:"case-studies/antarctic-digital-twin.html"},
  {image:"assets/sheet-health.webp",alt:"Healthy Bites app home screen and a culturally adaptive map icon",code:"03",title:"Health Tech & Food",detail:"Healthy Bites · Map Icons",href:"case-studies/health-food.html"},
  {image:"assets/sheet-ai.webp",alt:"Mtoto, a floating AI guide for first-time smartphone users",code:"04",title:"AI",detail:"Mtoto · AI Companion",href:"case-studies/mtoto-case-study.html"},
@@ -728,7 +728,7 @@ const CAPS={
  "Design System":"R.A.M.ux, my own design system with a shared core and three domain systems."
 };
 const LOGOS={"Game Design":"game","Dashboard":"dash","Health Tech & Food":"health","AI":"ai","FinTech":"fin","Design System":"ds"};
-const workSlides=()=>FOLDERS.map(f=>({kicker:"Case study · "+f.code,title:f.title,caption:CAPS[f.title]||f.detail,image:"assets/logo-"+LOGOS[f.title]+".webp?v=2",alt:f.alt,href:f.href}));
+const workSlides=()=>FOLDERS.map(f=>({kicker:"Case study · "+f.code,title:f.title,caption:CAPS[f.title]||f.detail,image:"assets/logo-"+LOGOS[f.title]+".webp?v=3",alt:f.alt,href:f.href}));
 const expSlides=()=>[
    {kicker:"Experience · 01",title:"Muskan Impex",caption:"UI/UX Design Intern — corporate website design and the internship report.",image:"assets/exp-muskan.webp",alt:"Muskan Impex internship"},
    {kicker:"Experience · 02",title:"CURRQL",caption:"Co-founder — an education platform bridging academia and industry.",image:"assets/exp-currql.webp",alt:"CURRQL co-founder"},
