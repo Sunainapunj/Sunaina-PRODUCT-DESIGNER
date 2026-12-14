@@ -728,7 +728,7 @@ const CAPS={
  "Design System":"R.A.M.ux, my own design system with a shared core and three domain systems."
 };
 const LOGOS={"Game Design":"game","Dashboard":"dash","Health Tech & Food":"health","AI":"ai","FinTech":"fin","Design System":"ds"};
-const workSlides=()=>FOLDERS.map(f=>({kicker:"Case study · "+f.code,title:f.title,caption:CAPS[f.title]||f.detail,image:"assets/logo-"+LOGOS[f.title]+".webp",alt:f.alt,href:f.href}));
+const workSlides=()=>FOLDERS.map(f=>({kicker:"Case study · "+f.code,title:f.title,caption:CAPS[f.title]||f.detail,image:"assets/logo-"+LOGOS[f.title]+".webp?v=2",alt:f.alt,href:f.href}));
 const expSlides=()=>[
    {kicker:"Experience · 01",title:"Muskan Impex",caption:"UI/UX Design Intern — corporate website design and the internship report.",image:"assets/exp-muskan.webp",alt:"Muskan Impex internship"},
    {kicker:"Experience · 02",title:"CURRQL",caption:"Co-founder — an education platform bridging academia and industry.",image:"assets/exp-currql.webp",alt:"CURRQL co-founder"},
