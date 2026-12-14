@@ -677,6 +677,7 @@ html:not([data-theme=dark]) #folders .ffl-hint{color:rgba(20,30,40,.7)}
 </div>
 <script src="assets/frosted-folder.js"></script>
 <script src="assets/gradient-carousel.js"></script>
+<script src="assets/notched-cards.js"></script>
 <script>
 /* ===== CONFIGURE YOUR CONTACT DETAILS HERE ===== */
 const contactLinks = {
@@ -701,12 +702,12 @@ const FOLDERS=[
 /* ===== Fullscreen curved-lens carousel (opened from any folder sheet) ===== */
 const lensEl=document.getElementById('lens'),lensHost=document.getElementById('lensHost'),lensClose=document.getElementById('lensClose');
 let lensCC=null,lensFrom=null;
-function openLens(slides,i,label,opener){
+function openLens(slides,i,label,opener,factory){
   if(lensCC)return;
   lensFrom=opener||document.activeElement;
   lensEl.setAttribute('aria-label',label);lensEl.removeAttribute('aria-hidden');
   lensEl.classList.add('on');document.documentElement.style.overflow='hidden';
-  lensCC=GradientCarousel.mount(lensHost,{slides,label,startIndex:i,
+  lensCC=factory?factory(lensHost):GradientCarousel.mount(lensHost,{slides,label,startIndex:i,
     onActivate:s=>{if(s.href)location.href=s.href}});
   setTimeout(()=>lensClose.focus({preventScroll:true}),50);
 }
@@ -719,6 +720,17 @@ function closeLens(){
 }
 lensClose.addEventListener('click',closeLens);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lensCC){e.stopPropagation();closeLens()}},true);
+const CASES=[
+ {badge:"Game Design",title:"QIK",description:"A Science revision card game that turns recall into play — cards, packaging and a full style guide.",image:"assets/cover-qik.webp",tags:["EdTech","Card game"],href:"case-studies/qik-interactive-case-study.html",accent:"#ffe45c"},
+ {badge:"Game Design",title:"Twist & Trail",description:"A snail-shell spiral race for 2–4 players: rulebook, board, snail tokens and box design.",image:"assets/cover-tt.webp",tags:["Board game","Packaging"],href:"case-studies/twist-and-trail.html",accent:"#ffd25c"},
+ {badge:"Dashboard",title:"Antarctic Digital Twin",description:"A connected digital framework for managing India's remote Antarctic research stations.",image:"assets/cover-ant.webp",tags:["Dashboard","Digital twin"],href:"case-studies/antarctic-digital-twin.html",accent:"#7fe7ff"},
+ {badge:"Health Tech",title:"Healthy Bites",description:"AI-powered personalised healthy food ecosystem that makes better choices simple.",image:"assets/cover-hb.webp",tags:["HealthTech","Mobile app"],href:"case-studies/healthy-bites.html",accent:"#ffb347"},
+ {badge:"Dissertation",title:"Culturally Adaptive Map Icons",description:"Reimagining how traditional Indian food is discovered through maps.",image:"assets/cover-map.webp",tags:["Research","Icons"],href:"case-studies/culturally-adaptive-map-icons.html",accent:"#ff9d4d"},
+ {badge:"AI",title:"Mtoto",description:"A floating AI guide that helps first-time smartphone users learn at their own pace.",image:"assets/cover-mt.webp",tags:["AI companion","Android"],href:"case-studies/mtoto-case-study.html",accent:"#c9b3ff"},
+ {badge:"FinTech",title:"PennyPath",description:"Making everyday money decisions calm, clear and confident for first-time investors.",image:"assets/cover-pp.webp",tags:["FinTech","Mobile app"],href:"case-studies/penny-path.html",accent:"#b9a6ff"},
+ {badge:"Design System",title:"R.A.A.M",description:"A scalable, accessible UX design system built around a shared core.",image:"assets/cover-ram.webp",tags:["Design system","In progress"],href:"project-pages/raam-design-system.html",accent:"#ffe9a0"}
+];
+const openCases=opener=>openLens(null,0,"Case studies",opener,host=>NotchedCards.mount(host,{kicker:"Selected work",title:"Case Studies",hint:"Swipe or drag sideways · tap a card to open it",surface:"#0e0e10",cards:CASES}));
 const CAPS={
  "Game Design":"Two original games — QIK, a Science revision card game, and Twist & Trail, a board game.",
  "Dashboard":"A digital-twin dashboard that makes Antarctic data legible at a glance.",
@@ -737,9 +749,9 @@ const expSlides=()=>[
 let FW,FE;
 FW=FrostedFolder.mount(document.getElementById('folder-work'),{
   title:"Case Studies",subtitle:"Sunaina · Portfolio",line:"UX · Product · AI",footer:"2026",wordmark:"Work",
-  sheets:FOLDERS,onSelect:(sh,i,e)=>openLens(workSlides(),i,"Case studies",e.target.closest('a')),openLabel:"Open the folder",closeLabel:"Close the folder",
+  sheets:FOLDERS,onSelect:(sh,i,e)=>openCases(e.target.closest('a')),openLabel:"Open the folder",closeLabel:"Close the folder",
   height:"clamp(520px,74svh,700px)",background:"transparent",
-  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o){if(FE&&FE.isOpen())FE.toggle();openLens(workSlides(),0,"Case studies");setTimeout(()=>FW.toggle(false),0)}}
+  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o){if(FE&&FE.isOpen())FE.toggle();openCases();setTimeout(()=>FW.toggle(false),0)}}
 });
 FE=FrostedFolder.mount(document.getElementById('folder-exp'),{
   title:"Experience",subtitle:"Sunaina · Portfolio",line:"Intern · Founder · Freelance",footer:"2026",wordmark:"Journey",
