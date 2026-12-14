@@ -10,10 +10,10 @@
     ".nc-kick{font:700 11px/1 system-ui;letter-spacing:.24em;text-transform:uppercase;opacity:.6}" +
     ".nc-title{margin:10px 0 0;font:400 clamp(30px,5vw,56px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.01em}" +
     ".nc-hint{margin-top:10px;font:500 13px/1.3 system-ui;opacity:.6}" +
-    ".nc-scroll{flex:1;min-height:0;display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);overflow-x:auto;overflow-y:hidden;padding:20px clamp(18px,4vw,56px) 28px;scroll-snap-type:x proximity;scroll-padding-inline:clamp(18px,4vw,56px);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}" +
-    ".nc-scroll.nc-drag{cursor:grabbing;scroll-snap-type:none}" +
+    ".nc-scroll{flex:1;min-height:0;display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);overflow-x:auto;overflow-y:hidden;padding:20px clamp(18px,4vw,56px) 28px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}" +
+    ".nc-scroll.nc-drag{cursor:grabbing}" +
     ".nc-scroll.nc-drag a{pointer-events:none}" +
-    ".nc-card{flex:0 0 auto;width:clamp(270px,78vw,400px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:28px;color:inherit;text-decoration:none;outline:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}" +
+    ".nc-card{flex:0 0 auto;width:clamp(270px,78vw,400px);display:flex;flex-direction:column;border-radius:28px;color:inherit;text-decoration:none;outline:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}" +
     ".nc-card:focus-visible{box-shadow:0 0 0 2px #f3ede4,0 0 0 5px rgba(243,237,228,.4)}" +
     ".nc-cov{position:relative}" +
     ".nc-img{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:28px;background:#1b1b1f}" +
@@ -62,21 +62,53 @@
       '<div class="nc-nav"><button type="button" class="nc-p" aria-label="Scroll left">' + L + '</button><button type="button" class="nc-n" aria-label="Scroll right">' + R + "</button></div>";
     host.appendChild(root);
     var sc = root.querySelector(".nc-scroll");
-    function by(dir) { sc.scrollBy({ left: dir * Math.min(sc.clientWidth * .8, 520), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cur = 0, tgt = 0, raf = 0, ours = false, vel = 0;
+    function max() { return Math.max(0, sc.scrollWidth - sc.clientWidth); }
+    function clamp(v) { return Math.max(0, Math.min(max(), v)); }
+    function tick() {
+      raf = 0;
+      var d = tgt - cur;
+      if (Math.abs(d) < .3) { cur = tgt; } else { cur += d * .11; }
+      ours = true; sc.scrollLeft = cur; ours = false;
+      if (cur !== tgt) raf = requestAnimationFrame(tick);
+    }
+    function go(v) { tgt = clamp(v); if (reduce) { cur = tgt; sc.scrollLeft = cur; return; } if (!raf) raf = requestAnimationFrame(tick); }
+    sc.addEventListener("scroll", function () { if (Math.abs(sc.scrollLeft - cur) > 2.5) { cur = tgt = sc.scrollLeft; } }, { passive: true });
+    function by(dir) { go(tgt + dir * Math.min(sc.clientWidth * .8, 520)); }
     root.querySelector(".nc-p").onclick = function () { by(-1); };
     root.querySelector(".nc-n").onclick = function () { by(1); };
-    /* mouse drag-to-scroll (touch already scrolls natively) */
+    /* mouse drag with momentum (touch scrolls natively with its own inertia) */
     var d = null, moved = 0;
-    sc.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0) return; d = { x: e.clientX, l: sc.scrollLeft }; moved = 0; });
+    sc.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      cancelAnimationFrame(raf); raf = 0; cur = tgt = sc.scrollLeft;
+      d = { x: e.clientX, l: sc.scrollLeft, lx: e.clientX, lt: performance.now() }; moved = 0; vel = 0;
+    });
     window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
-    function mv(e) { if (!d) return; var dx = e.clientX - d.x; moved = Math.max(moved, Math.abs(dx)); if (moved > 5) sc.classList.add("nc-drag"); if (moved > 5) sc.scrollLeft = d.l - dx; }
-    function up() { if (!d) return; d = null; setTimeout(function () { sc.classList.remove("nc-drag"); }, 0); }
+    function mv(e) {
+      if (!d) return; var dx = e.clientX - d.x; moved = Math.max(moved, Math.abs(dx));
+      if (moved > 5) sc.classList.add("nc-drag");
+      if (moved > 5) {
+        var now = performance.now(), dt = Math.max(1, now - d.lt);
+        vel = vel * .75 + (-(e.clientX - d.lx) / dt) * .25; d.lx = e.clientX; d.lt = now;
+        cur = tgt = clamp(d.l - dx); ours = true; sc.scrollLeft = cur; ours = false;
+      }
+    }
+    function up() {
+      if (!d) return; d = null;
+      if (moved > 5 && !reduce) go(cur + vel * 380);
+      setTimeout(function () { sc.classList.remove("nc-drag"); }, 0);
+    }
+    sc.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (a && a.getAttribute("href") === "#") e.preventDefault(); });
     sc.addEventListener("click", function (e) { if (moved > 5) { e.preventDefault(); moved = 0; } }, true);
-    /* wheel: vertical wheel scrolls the row sideways */
-    sc.addEventListener("wheel", function (e) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { sc.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+    /* wheel: glide sideways smoothly (trackpad horizontal swipes stay native) */
+    sc.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); go((raf ? tgt : sc.scrollLeft) + e.deltaY * (e.deltaMode === 1 ? 32 : 1.15)); }
+    }, { passive: false });
     function key(e) { if (e.key === "ArrowRight") { by(1); e.preventDefault(); } else if (e.key === "ArrowLeft") { by(-1); e.preventDefault(); } }
     document.addEventListener("keydown", key);
-    return { destroy: function () { document.removeEventListener("keydown", key); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); host.innerHTML = ""; } };
+    return { destroy: function () { cancelAnimationFrame(raf); document.removeEventListener("keydown", key); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); host.innerHTML = ""; } };
   }
   g.NotchedCards = { mount: mount };
 })(window);

@@ -730,7 +730,13 @@ const CASES=[
  {badge:"FinTech",title:"PennyPath",description:"Making everyday money decisions calm, clear and confident for first-time investors.",image:"assets/cover-pp.webp",tags:["FinTech","Mobile app"],href:"case-studies/penny-path.html",accent:"#b9a6ff"},
  {badge:"Design System",title:"R.A.A.M",description:"A scalable, accessible UX design system built around a shared core.",image:"assets/cover-ram.webp",tags:["Design system","In progress"],href:"project-pages/raam-design-system.html",accent:"#ffe9a0"}
 ];
+const EXPC=[
+ {badge:"Internship",title:"Muskan Impex",description:"UI/UX Design Intern — corporate website design and the internship report that came out of it.",image:"assets/cover-mu.webp",tags:["UI/UX","Web design"],href:"#",accent:"#c4b5fd"},
+ {badge:"Founder",title:"CURRQL",description:"Co-founder of an education platform bridging academia and industry.",image:"assets/cover-cq.webp",tags:["Co-founder","EdTech"],href:"#",accent:"#f0abfc"},
+ {badge:"Independent",title:"Freelance",description:"UX / UI designer creating product and web experiences for clients.",image:"assets/cover-fl.webp",tags:["UX","UI"],href:"#",accent:"#93c5fd"}
+];
 const openCases=opener=>openLens(null,0,"Case studies",opener,host=>NotchedCards.mount(host,{kicker:"Selected work",title:"Case Studies",hint:"Swipe or drag sideways · tap a card to open it",surface:"#0e0e10",cards:CASES}));
+const openExp=opener=>openLens(null,0,"Experience",opener,host=>NotchedCards.mount(host,{kicker:"Journey",title:"Experience",hint:"Swipe or drag sideways",surface:"#120b22",cards:EXPC}));
 const CAPS={
  "Game Design":"Two original games — QIK, a Science revision card game, and Twist & Trail, a board game.",
  "Dashboard":"A digital-twin dashboard that makes Antarctic data legible at a glance.",
@@ -761,10 +767,10 @@ FE=FrostedFolder.mount(document.getElementById('folder-exp'),{
    {image:"assets/exp-currql.webp",alt:"CURRQL, co-founder",code:"02",title:"CURRQL",detail:"Co-founder"},
    {image:"assets/exp-freelance.webp",alt:"Freelance UX and UI design",code:"03",title:"Freelance",detail:"UX / UI Designer"}
   ],
-  onSelect:(sh,i,e)=>openLens(expSlides(),i,"Experience",e.target.closest('a')),
+  onSelect:(sh,i,e)=>openExp(e.target.closest('a')),
   openLabel:"Open the folder",closeLabel:"Close the folder",
   height:"clamp(520px,74svh,700px)",background:"transparent",
-  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o){if(FW&&FW.isOpen())FW.toggle();openLens(expSlides(),0,"Experience");setTimeout(()=>FE.toggle(false),0)}}
+  onOpenChange:o=>{try{if(o)clickSound()}catch(e){}if(o){if(FW&&FW.isOpen())FW.toggle();openExp();setTimeout(()=>FE.toggle(false),0)}}
 });
 
 /* ===== Sound (Web Audio, created only after a user gesture) ===== */
