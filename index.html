@@ -691,7 +691,7 @@ const resumePath = "./assets/Sunaina_Resume.pdf"; // your resume (already in pla
 /* ===== Work: one frosted folder; the case-study folders are the sheets inside it ===== */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FOLDERS=[
- {image:"assets/sheet-game.webp?v=3",alt:"Twist & Trail board game and QIK card game box",code:"01",title:"Game Design",detail:"QIK · Twist & Trail",href:"case-studies/game-design.html"},
+ {image:"assets/sheet-game.webp?v=7",alt:"Twist & Trail board game and QIK card game box",code:"01",title:"Game Design",detail:"QIK · Twist & Trail · EYEQ",href:"case-studies/game-design.html"},
  {image:"assets/sheet-dash.webp",alt:"Antarctic Digital Twin dashboard",code:"02",title:"Dashboard",detail:"Antarctic Digital Twin",href:"case-studies/antarctic-digital-twin.html"},
  {image:"assets/sheet-health.webp",alt:"Healthy Bites app home screen and a culturally adaptive map icon",code:"03",title:"Health Tech & Food",detail:"Healthy Bites · Map Icons",href:"case-studies/health-food.html"},
  {image:"assets/sheet-ai.webp",alt:"Mtoto, a floating AI guide for first-time smartphone users",code:"04",title:"AI",detail:"Mtoto · AI Companion",href:"case-studies/mtoto-case-study.html"},
@@ -723,6 +723,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lensCC){e.stopPropa
 const CASES=[
  {badge:"Game Design",title:"QIK",description:"A Science revision card game that turns recall into play — cards, packaging and a full style guide.",image:"assets/cover-qik.webp",tags:["EdTech","Card game"],href:"case-studies/qik-interactive-case-study.html",accent:"#ffe45c"},
  {badge:"Game Design",title:"Twist & Trail",description:"A snail-shell spiral race for 2–4 players: rulebook, board, snail tokens and box design.",image:"assets/cover-tt.webp",tags:["Board game","Packaging"],href:"case-studies/twist-and-trail.html",accent:"#ffd25c"},
+ {badge:"Game Design",title:"EYEQ",description:"A calm observation puzzle game for mobile — ten rooms, four tiers and a playful way to train your eye.",image:"assets/cover-eyeq.webp",tags:["Mobile game","Puzzle"],href:"case-studies/eyeq.html",accent:"#f6a5bd"},
  {badge:"Dashboard",title:"Antarctic Digital Twin",description:"A connected digital framework for managing India's remote Antarctic research stations.",image:"assets/cover-ant.webp",tags:["Dashboard","Digital twin"],href:"case-studies/antarctic-digital-twin.html",accent:"#7fe7ff"},
  {badge:"Health Tech",title:"Healthy Bites",description:"AI-powered personalised healthy food ecosystem that makes better choices simple.",image:"assets/cover-hb.webp",tags:["HealthTech","Mobile app"],href:"case-studies/healthy-bites.html",accent:"#ffb347"},
  {badge:"Dissertation",title:"Culturally Adaptive Map Icons",description:"Reimagining how traditional Indian food is discovered through maps.",image:"assets/cover-map.webp",tags:["Research","Icons"],href:"case-studies/culturally-adaptive-map-icons.html",accent:"#ff9d4d"},
@@ -738,7 +739,7 @@ const EXPC=[
 const openCases=opener=>openLens(null,0,"Case studies",opener,host=>NotchedCards.mount(host,{kicker:"Selected work",title:"Case Studies",hint:"Swipe or drag sideways · tap a card to open it",surface:"#0e0e10",cards:CASES}));
 const openExp=opener=>openLens(null,0,"Experience",opener,host=>NotchedCards.mount(host,{kicker:"Journey",title:"Experience",hint:"Swipe or drag sideways",surface:"#120b22",cards:EXPC}));
 const CAPS={
- "Game Design":"Two original games — QIK, a Science revision card game, and Twist & Trail, a board game.",
+ "Game Design":"Three original games — QIK, a Science revision card game, Twist & Trail, a board game, and EYEQ, a mobile puzzle.",
  "Dashboard":"A digital-twin dashboard that makes Antarctic data legible at a glance.",
  "Health Tech & Food":"Healthy Bites, an AI food app, and culturally adaptive map icons for regional restaurants.",
  "AI":"Mtoto, a floating AI guide that helps first-time smartphone users find their feet.",
